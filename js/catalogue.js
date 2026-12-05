@@ -1,7 +1,9 @@
+
 // =============================================================
 // catalogue.js — affiche les produits, la recherche et le filtre
 // -------------------------------------------------------------
-// formaterPrix et nomsCategories sont dans commun.js.
+// formaterPrix et nomsCategories sont maintenant dans commun.js :
+// on les a déplacés pour que toutes les pages puissent s'en servir.
 // =============================================================
 
 // ---------- 1. On récupère les éléments HTML dont on a besoin ----------
@@ -24,8 +26,10 @@ function creerCarte(produit) {
     badge = '<span class="badge badge-bientot">Plus que ' + produit.stock + ' en stock</span>';
   }
 
+  // Nouveau : la carte est un lien <a>. Un clic ouvre la page du produit,
+  // et l'id du produit voyage dans l'adresse : produit.html?id=p3
   return `
-    <article class="${classeCarte}">
+    <a class="${classeCarte}" href="produit.html?id=${produit.id}">
       <img src="${produit.image}" alt="${produit.nom}">
       <div class="carte-corps">
         <span class="carte-categorie">${nomsCategories[produit.categorie]}</span>
@@ -33,7 +37,7 @@ function creerCarte(produit) {
         ${badge}
         <p class="carte-prix">${formaterPrix(produit.prix)}</p>
       </div>
-    </article>
+    </a>
   `;
 }
 
